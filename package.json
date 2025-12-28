@@ -1,0 +1,39 @@
+{
+  "name": "hovrly",
+  "productName": "Hovrly",
+  "version": "2.4.5",
+  "type": "module",
+  "description": "Best partner for disctributed teams",
+  "scripts": {
+    "dev": "bun x vite",
+    "build": "bun x vite build",
+    "preview": "bun x vite preview"
+  },
+  "author": "Treasy, OU X SHUGAF433",
+  "private": true,
+  "homepage": "https://github.com/tarutin/hovrly",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tarutin/hovrly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tarutin/hovrly/issues"
+  },
+  "keywords": [
+    "clock",
+    "multi clock",
+    "hovrly",
+    "web-app"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "sortablejs": "^1.13.0"
+  }
+}

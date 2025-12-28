@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+    --color-hovrly-dark: #121212;
+    --color-hovrly-light: #f5f5f7;
+    --color-hovrly-accent: #007aff;
+    --color-hovrly-text-dark: #f5f5f7;
+    --color-hovrly-text-light: #1d1d1f;
+
+    --transition-property-theme: color, background-color, border-color, text-decoration-color, fill, stroke, backdrop-filter;
+    --transition-duration-theme: 500ms;
+}
+
+@layer base {
+    body {
+        @apply text-hovrly-text-light transition-theme duration-theme ease-in-out antialiased;
+    }
+
+    .dark body {
+        @apply text-hovrly-text-dark;
+    }
+
+    /* Minimal Scrollbar */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+    }
+
+    .dark * {
+        scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+    }
+
+    /* Hide scrollbar for Chrome/Safari */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@layer components {
+    input[type="range"]::-webkit-slider-thumb {
+        @apply w-6 h-6 rounded-full appearance-none shadow-lg transition-transform backdrop-blur-md shadow-sm transition-all hover:scale-105 active:scale-99 focus:outline-none cursor-pointer border-l-1 border-r-1 border-white rotate-45 bg-gray-200;
+    }
+
+    .dark input[type="range"]::-webkit-slider-thumb {
+        @apply bg-black border-white/40;
+    }
+
+    .glass-panel {
+        @apply bg-white/40 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-sm;
+    }
+
+    .btn-hovrly {
+        @apply px-4 py-2 rounded-xl backdrop-blur-md bg-white/10 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-black/30 border border-white/20 dark:border-white/5 transition-all text-sm font-medium;
+    }
+
+    /* Custom Slider Styling refinements */
+    input[type="range"] {
+        @apply w-full h-1.5 bg-black/5 dark:bg-white/10 rounded-full appearance-none cursor-pointer focus:outline-none transition-all;
+    }
+
+
+    /* Clock list item refinement */
+    .clock-item {
+        @apply w-full relative p-5 rounded-[2rem] bg-gradient-to-br from-stone-100 to-stone-50/80 dark:from-stone-950 dark:to-black backdrop-blur-xl border-white hover:border-white/80 dark:border-white/40 dark:hover:border-white/80 border-l-1 border-r-1 dark:border-r-0 shadow-sm transition-all duration-300 flex items-center justify-between text-left;
+    }
+
+    /* Modern Switch UI */
+    .hovrly-switch {
+        @apply relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-black/10 dark:bg-white/10;
+    }
+
+    [aria-checked="true"] .hovrly-switch {
+        @apply bg-hovrly-accent;
+    }
+
+    .hovrly-switch-thumb {
+        @apply pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0;
+    }
+
+    [aria-checked="true"] .hovrly-switch-thumb {
+        @apply translate-x-5;
+    }
+
+    .search-result-item {
+        @apply w-full px-5 py-3 text-left hover:bg-hovrly-accent hover:text-white transition-colors cursor-pointer border-b border-white/5 last:border-0 flex items-center justify-between;
+    }
+
+    .search-result-item .country-code {
+        @apply text-xs opacity-50 uppercase font-mono;
+    }
+
+    .search-result-item:hover .country-code {
+        @apply opacity-80 text-white/70;
+    }
+
+    .theme-btn.active {
+        @apply bg-hovrly-accent text-white shadow-lg;
+    }
+
+    .theme-btn:not(.active) {
+        @apply opacity-50 hover:opacity-100;
+    }
+
+    /* Return to current time button */
+    #return-to-current {
+        @apply select-none z-10;
+    }
+
+    /* Time label improvements */
+    .slider .now {
+        @apply select-none absolute top-0;
+        /* Ensure absolute positioning is explicit or assumed context */
+        will-change: transform, border-radius;
+        /* We handle position via JS, but border-radius via JS too? 
+           If updating every frame, transition helps smoothing IF frame drops, 
+           but direct control is better. Let's keep it simple. */
+    }
+
+    .slider .now:active {
+        @apply scale-101;
+    }
+
+    /* Lock icon on slider */
+    #slider-lock-icon {
+        @apply select-none;
+        animation: lockBounce 0.5s ease-out;
+    }
+
+    #slider-lock-icon:hover svg {
+        @apply scale-110;
+    }
+
+    #slider-lock-icon svg {
+        @apply transition-transform duration-200;
+    }
+
+    @keyframes lockBounce {
+
+        0%,
+        100% {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        50% {
+            transform: translateX(-50%) translateY(-5px);
+        }
+    }
+}
+
+/* Background Icons */
+.icon-search {
+    background-image: url('/app/static/search.svg');
+}
+
+.dark .icon-search {
+    background-image: url('/app/static/search-darkmode.svg');
+}
+
+.icon-eye-open {
+    background-image: url('/app/static/eye-open.svg');
+}
+
+.dark .icon-eye-open {
+    background-image: url('/app/static/eye-open-darkmode.svg');
+}
+
+.icon-remove {
+    background-image: url('/app/static/remove.svg');
+}
+
+.dark .icon-remove {
+    background-image: url('/app/static/remove-darkmode.svg');
+}
+
+.icon-eye-closed {
+    background-image: url('/app/static/eye-closed.svg');
+}
+
+.dark .icon-eye-closed {
+    background-image: url('/app/static/eye-closed-darkmode.svg');
+}
+
+.icon-cog {
+    background-image: url('/app/static/cog-lightmode.svg');
+}
+
+.dark .icon-cog {
+    background-image: url('/app/static/cog-darkmode.svg');
+}
+
+.icon-plus {
+    background-image: url('/app/static/plus-lightmode.svg');
+}
+
+.dark .icon-plus {
+    background-image: url('/app/static/plus-darkmode.svg');
+}
+
+
+.icon-reset {
+    background-image: url('/app/static/reset-lightmode.svg');
+}
+
+.dark .icon-reset {
+    background-image: url('/app/static/reset-darkmode.svg');
+}
