@@ -1,6 +1,6 @@
 {
-  "name": "hovrly",
-  "productName": "Hovrly",
+  "name": "GMT-Master",
+  "productName": "GMT-Master",
   "version": "2.4.5",
   "type": "module",
   "description": "Best partner for disctributed teams",
@@ -11,19 +11,21 @@
   },
   "author": "Treasy, OU X SHUGAF433",
   "private": true,
-  "homepage": "https://github.com/tarutin/hovrly",
+  "homepage": "https://github.com/tarutin/gmt-master-site",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tarutin/hovrly.git"
+    "url": "https://github.com/tarutin/gmt-master-site.git"
   },
   "bugs": {
-    "url": "https://github.com/tarutin/hovrly/issues"
+    "url": "https://github.com/tarutin/gmt-master-site/issues"
   },
   "keywords": [
     "clock",
     "multi clock",
-    "hovrly",
-    "web-app"
+    "gmt-master",
+    "web-app",
+    "time-shift",
+    "GMT-Master"
   ],
   "license": "MIT",
   "devDependencies": {
